@@ -1,0 +1,14 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "InvocarDetector",
+      "Effect": "Allow",
+      "Action": "lambda:InvokeFunction",
+      "Resource": [
+        "arn:aws:lambda:us-east-1:<conta>:function:transparencia-detector-mes",
+        "arn:aws:lambda:us-east-1:<conta>:function:transparencia-detector-mes:*"
+      ]
+    }
+  ]
+}

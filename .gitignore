@@ -1,0 +1,29 @@
+# Segredos — NUNCA versionar
+.env
+.env.local
+*.key
+*.pem
+
+# Dados baixados
+data/
+*.csv
+*.xlsx
+*.parquet
+*.json.gz
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# AWS
+.aws-sam/
+layer/
+*-layer.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

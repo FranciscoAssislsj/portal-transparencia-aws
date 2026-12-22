@@ -1,0 +1,36 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListarSoORaw",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::<bucket>",
+      "Condition": { "StringLike": { "s3:prefix": "raw/bolsa_familia/*" } }
+    },
+    {
+      "Sid": "LerSegredo",
+      "Effect": "Allow",
+      "Action": "secretsmanager:GetSecretValue",
+      "Resource": "arn:aws:secretsmanager:us-east-1:<conta>:secret:portal-transparencia/chave-api-dados-*"
+    },
+    {
+      "Sid": "DispararEConsultarStateMachine",
+      "Effect": "Allow",
+      "Action": ["states:StartExecution", "states:ListExecutions"],
+      "Resource": "arn:aws:states:us-east-1:<conta>:stateMachine:transparencia-ingestao"
+    },
+    {
+      "Sid": "CriarLogGroup",
+      "Effect": "Allow",
+      "Action": "logs:CreateLogGroup",
+      "Resource": "arn:aws:logs:us-east-1:<conta>:log-group:/aws/lambda/transparencia-detector-mes"
+    },
+    {
+      "Sid": "EscreverLogs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:us-east-1:<conta>:log-group:/aws/lambda/transparencia-detector-mes:*"
+    }
+  ]
+}

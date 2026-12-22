@@ -1,0 +1,18 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Testes unitários
+        run: python -m unittest discover -s tests -v
+      - name: JSONs válidos (IAM + ASL)
+        run: for f in iam/*.json stepfunctions/*.json; do python -m json.tool "$f" > /dev/null || exit 1; done
