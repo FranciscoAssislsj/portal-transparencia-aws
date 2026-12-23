@@ -13,23 +13,7 @@ Catalog · EventBridge Scheduler · Secrets Manager · IAM · CloudWatch
 
 ## Arquitetura
 
-```mermaid
-flowchart LR
-    SCH["EventBridge<br/>Scheduler"] --> DET["Lambda<br/>detector"]
-    DET -- "mês novo?" --> API["API Portal da<br/>Transparência"]
-    DET -- "StartExecution" --> SF
-
-    subgraph SF["Step Functions"]
-        W["Lambda worker<br/>lotes + checkpoint"] --> C{"fechou?"}
-        C -- não --> W
-        C -- sim --> G["Glue PySpark"]
-    end
-
-    API --> W
-    W --> RAW[("S3 raw<br/>JSON")]
-    RAW --> G --> CUR[("S3 curated<br/>Parquet")]
-    CUR --> ATH["Athena"]
-```
+![Arquitetura do pipeline na AWS](docs/arquitetura-aws.png)
 
 Detalhes em [`docs/arquitetura.md`](docs/arquitetura.md).
 
