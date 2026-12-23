@@ -2,6 +2,13 @@
 
 Região: `us-east-1`. Placeholders: `<bucket>` (bucket do data lake) e `<conta>` (ID da conta AWS).
 
+Passo a passo pelo console: [guia da mentoria](https://github.com/ckoliveiraa/portal-transparencia-aws/tree/main/modulos)
+(itens 1–11) e [`auto-trigger.md`](auto-trigger.md#deploy-pelo-console) (itens 12–15).
+
+> No guia da mentoria, a Lambda worker é criada com o nome `transparencia-ingestao`; aqui ela se
+> chama `transparencia-ingestao-worker`. Use o mesmo nome na Lambda, na definição da state machine
+> e na policy do Step Functions.
+
 ## Inventário de recursos
 
 | # | Recurso | Nome | Configuração |

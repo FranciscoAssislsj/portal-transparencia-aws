@@ -75,6 +75,30 @@ Eventos aceitos (para operação e testes):
 | `{"ultimo_processado": "202612"}` | simula o último mês processado |
 | `{"dry_run": true}` | decide tudo, mas não chama `StartExecution` |
 
+## Deploy pelo console
+
+Pré-requisito: o pipeline base (bucket, segredo, worker, Glue e a state machine
+`transparencia-ingestao`) já funcionando.
+
+1. **IAM → Policies → Create policy (JSON):** cole [`iam/detector-role-policy.json`](../iam/detector-role-policy.json)
+   trocando `<bucket>` e `<conta>`. Nome: `detector-s3-sfn-secrets`.
+2. **IAM → Roles → Create role → AWS service → Lambda:** anexe só `detector-s3-sfn-secrets`
+   (sem `AWSLambdaBasicExecutionRole`). Nome: `transparencia-detector-role`.
+3. **Lambda → Create function:** nome `transparencia-detector-mes`, Python 3.14, role
+   `transparencia-detector-role`. Cole [`handler_detector.py`](../src/lambda/handler_detector.py)
+   e ajuste o *handler* para `<arquivo>.handler`. Aplique a configuração da tabela acima.
+4. **Teste sem custo:** evento `{"dry_run": true}`. Deve logar `"decisao": "dispararia (dry_run)"`
+   ou `"mes_ainda_nao_publicado"`.
+5. **IAM → Roles → Create role → Custom trust policy:** cole
+   [`iam/scheduler-trust-policy.json`](../iam/scheduler-trust-policy.json) e adicione a inline
+   [`iam/scheduler-role-policy.json`](../iam/scheduler-role-policy.json). Nome: `transparencia-scheduler-role`.
+6. **EventBridge → Scheduler → Create schedule:** nome `transparencia-detector-diario`, cron
+   `0 9 * * ? *`, fuso `America/Sao_Paulo`, *flexible window* Off, alvo **Lambda Invoke** →
+   `transparencia-detector-mes` com payload `{}`, role `transparencia-scheduler-role`.
+
+> ⚠️ Ligado, o scheduler dispara o pipeline (e o Glue, que é cobrado) para cada mês novo.
+> No teardown, apague-o **primeiro**.
+
 ## Validação
 
 Testes unitários: [`tests/test_detector.py`](../tests/test_detector.py), com S3 e Step Functions

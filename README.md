@@ -73,7 +73,20 @@ python -m venv .venv && .venv/Scripts/python -m pip install -r src/lambda/requir
 .venv/Scripts/python src/ingestao_api.py --ano 2026 --mes 4 --uf SP --limite 5
 ```
 
-Deploy na AWS, inventário de recursos, custos e teardown: [`docs/operacao.md`](docs/operacao.md).
+### Reproduzir na AWS do zero
+
+O passo a passo completo pelo console está no guia da mentoria
+([portal-transparencia-aws](https://github.com/ckoliveiraa/portal-transparencia-aws)):
+
+| Etapa | Onde |
+|---|---|
+| 1. Conta, APIs, S3, Secrets Manager, Lambdas, Glue, Athena e Step Functions | [Módulos 00 a 07](https://github.com/ckoliveiraa/portal-transparencia-aws/tree/main/modulos) |
+| 2. Gatilho automático (detector + scheduler) | [`docs/auto-trigger.md`](docs/auto-trigger.md#deploy-pelo-console) |
+| 3. Teardown | [Módulo 09](https://github.com/ckoliveiraa/portal-transparencia-aws/tree/main/modulos/09-monitoramento-limpeza) |
+
+Inventário de recursos, custos e ordem de teardown: [`docs/operacao.md`](docs/operacao.md).
+
+> Nomes de recursos e policies deste repositório usam os placeholders `<bucket>` e `<conta>`.
 
 ## Documentação
 
