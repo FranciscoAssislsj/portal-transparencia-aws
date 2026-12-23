@@ -55,6 +55,6 @@ A ordem importa. Primeiro remova o que **dispara sozinho**, depois o que **cobra
 3. Lambdas: detector, worker e dim
 4. Glue job + database `transparencia` (tabelas)
 5. Bucket S3 (esvaziar e excluir)
-6. Segredo no Secrets Manager (`--force-delete-without-recovery` evita a janela de 7–30 dias, que continua cobrando)
+6. Segredo no Secrets Manager (fica 7–30 dias agendado para exclusão, sem cobrança; `--force-delete-without-recovery` apaga na hora)
 7. Roles e policies IAM, Layer `requests`
 8. Log groups `/aws/lambda/transparencia-*` e `/aws-glue/*` no CloudWatch
